@@ -3,22 +3,24 @@
     "step": {
       "user": {
         "title": "Glovo",
-        "description": "Nalepi token za osvežavanje sa glovoapp.com (ključ u localStorage `glovo_refresh_token`).",
+        "description": "Nalepi token za osvežavanje sa glovoapp.com (ključ u localStorage `glovo_refresh_token`). For device-bound sessions, also copy Glovo-Device-Urn from request headers in the same browser session. Keep the whole refresh token, including dh: and the middle part.",
         "data": {
           "refresh_token": "Token za osvežavanje",
+          "device_urn": "Browser device URN (optional)",
           "scan_interval": "Interval ažuriranja (sekunde)"
         }
       },
       "reauth_confirm": {
         "title": "Ponovo autentifikuj Glovo",
-        "description": "Sačuvani token je odbijen. Nalepi novi token za osvežavanje sa glovoapp.com.",
+        "description": "Sačuvani token je odbijen. Nalepi novi token za osvežavanje sa glovoapp.com. Keep or replace the registered Glovo-Device-Urn from the same browser session.",
         "data": {
-          "refresh_token": "Token za osvežavanje"
+          "refresh_token": "Token za osvežavanje",
+          "device_urn": "Browser device URN (optional)"
         }
       }
     },
     "error": {
-      "invalid_auth": "Nevažeći token za osvežavanje.",
+      "invalid_auth": "Nevažeći token za osvežavanje. Check the whole token and matching Glovo-Device-Urn.",
       "cannot_connect": "Povezivanje sa Glovom nije uspelo."
     },
     "abort": {
@@ -30,15 +32,16 @@
     "step": {
       "init": {
         "title": "Glovo opcije",
-        "description": "Ostavi polje tokena prazno da zadržiš trenutni.",
+        "description": "Ostavi polje tokena prazno da zadržiš trenutni. The device URN is prefilled: keep or replace it with Glovo-Device-Urn from the same browser session. Clear it for a legacy session.",
         "data": {
           "scan_interval": "Interval ažuriranja (sekunde)",
-          "refresh_token": "Novi token za osvežavanje (opciono)"
+          "refresh_token": "Novi token za osvežavanje (opciono)",
+          "device_urn": "Browser device URN (optional)"
         }
       }
     },
     "error": {
-      "invalid_auth": "Nevažeći token za osvežavanje.",
+      "invalid_auth": "Nevažeći token za osvežavanje. Check the whole token and matching Glovo-Device-Urn.",
       "cannot_connect": "Povezivanje sa Glovom nije uspelo."
     }
   },

@@ -3,22 +3,24 @@
     "step": {
       "user": {
         "title": "Glovo",
-        "description": "Lipiți tokenul de reîmprospătare de pe glovoapp.com (cheia localStorage `glovo_refresh_token`).",
+        "description": "Lipiți tokenul de reîmprospătare de pe glovoapp.com (cheia localStorage `glovo_refresh_token`). For device-bound sessions, also copy Glovo-Device-Urn from request headers in the same browser session. Keep the whole refresh token, including dh: and the middle part.",
         "data": {
           "refresh_token": "Token de reîmprospătare",
+          "device_urn": "Browser device URN (optional)",
           "scan_interval": "Interval de actualizare (secunde)"
         }
       },
       "reauth_confirm": {
         "title": "Reautentificare Glovo",
-        "description": "Tokenul salvat a fost respins. Lipiți un nou token de reîmprospătare de pe glovoapp.com.",
+        "description": "Tokenul salvat a fost respins. Lipiți un nou token de reîmprospătare de pe glovoapp.com. Keep or replace the registered Glovo-Device-Urn from the same browser session.",
         "data": {
-          "refresh_token": "Token de reîmprospătare"
+          "refresh_token": "Token de reîmprospătare",
+          "device_urn": "Browser device URN (optional)"
         }
       }
     },
     "error": {
-      "invalid_auth": "Token de reîmprospătare nevalid.",
+      "invalid_auth": "Token de reîmprospătare nevalid. Check the whole token and matching Glovo-Device-Urn.",
       "cannot_connect": "Conectarea la Glovo a eșuat."
     },
     "abort": {
@@ -30,15 +32,16 @@
     "step": {
       "init": {
         "title": "Opțiuni Glovo",
-        "description": "Lăsați câmpul tokenului gol pentru a-l păstra pe cel actual.",
+        "description": "Lăsați câmpul tokenului gol pentru a-l păstra pe cel actual. The device URN is prefilled: keep or replace it with Glovo-Device-Urn from the same browser session. Clear it for a legacy session.",
         "data": {
           "scan_interval": "Interval de actualizare (secunde)",
-          "refresh_token": "Token nou de reîmprospătare (opțional)"
+          "refresh_token": "Token nou de reîmprospătare (opțional)",
+          "device_urn": "Browser device URN (optional)"
         }
       }
     },
     "error": {
-      "invalid_auth": "Token de reîmprospătare nevalid.",
+      "invalid_auth": "Token de reîmprospătare nevalid. Check the whole token and matching Glovo-Device-Urn.",
       "cannot_connect": "Conectarea la Glovo a eșuat."
     }
   },

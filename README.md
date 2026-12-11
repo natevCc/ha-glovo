@@ -2,6 +2,8 @@
 
 Home Assistant custom integration for the [Glovo](https://glovoapp.com/) delivery service. It logs into your Glovo customer account and exposes live information about your current order — status, ETA, courier, progress — as Home Assistant sensors, binary sensors, and a courier `device_tracker` you can put on the map.
 
+This fork adds support for browser sessions bound to a registered device URN (including current Glovo Bulgaria sessions). Version **1.1.1** keeps the original `glovo` integration domain.
+
 <img width="762" height="805" alt="image" src="https://github.com/user-attachments/assets/8436c379-c27b-4b2e-ad47-7d55cd03c24f" />
 
 ## Features
@@ -11,7 +13,7 @@ Home Assistant custom integration for the [Glovo](https://glovoapp.com/) deliver
 - **Adaptive polling** — uses your configured interval (default 15 s) when idle, and automatically switches to the API-recommended interval while an order is active
 - **Token auto-refresh** — you enter a refresh token once; the integration keeps the short-lived access token fresh and persists it across restarts
 - **Re-authentication flow** — if the token is ever rejected, Home Assistant prompts you for a new one
-- **Options flow** — change the update interval (and refresh token) without removing the integration
+- **Options flow** — change the update interval, refresh token or registered browser device URN without removing the integration
 - **Localized** — translations for all Home Assistant UI languages (48 locales)
 - **Device triggers** — one automation trigger per order status (pick from the Glovo device in the UI)
 
@@ -19,33 +21,40 @@ Home Assistant custom integration for the [Glovo](https://glovoapp.com/) deliver
 
 ### HACS
 
-> **Note:** This integration is not in the [default HACS repository](https://github.com/hacs/integration) yet. Until it is included, add this repo as a [custom repository](https://hacs.xyz/docs/faq/custom_repositories/) (category: **Integration**), then install **Glovo** and restart Home Assistant.
+Add this fork as a [HACS custom repository](https://www.hacs.xyz/docs/faq/custom_repositories/) (type: **Integration**). No File Editor, Studio Code Server or server-side code edits are needed.
 
 1. HACS → ⋮ → **Custom repositories**
-2. Repository: `https://github.com/ClusterM/ha-glovo`, category: **Integration**
-3. Install **Glovo**, then restart Home Assistant
+2. Repository: `https://github.com/natevCc/ha-glovo`, type: **Integration**
+3. Download **Glovo** from this fork, then restart Home Assistant.
+
+If the original `ClusterM/ha-glovo` download is already installed, remove that repository's download from HACS before downloading this fork. Both use `custom_components/glovo`, so they cannot be installed side by side. Keep any existing Glovo entry under Devices & Services; it does not need to be deleted to replace the integration code. After restart, check the installed version is **1.1.1** before configuring or reauthenticating.
+
+For subsequent updates, open this fork in HACS, update/redownload it and restart Home Assistant. This fork has no releases: [HACS uses the default branch](https://www.hacs.xyz/docs/publish/integration/#github-releases-optional), `master`. Follow the HACS custom repository instructions above; Marketplace listings for the original repository do not select this fork automatically.
 
 ### Manual
 
 Copy `custom_components/glovo` into your Home Assistant `config/custom_components/` directory and restart Home Assistant.
 
-## Getting the refresh token
+## Getting the refresh token and device URN
 
 The integration authenticates with a **refresh token** taken from your browser session on [glovoapp.com](https://glovoapp.com/):
 
 1. Open [glovoapp.com](https://glovoapp.com/) and log in to your account.
 2. Open the browser DevTools (F12) → **Application** (Chrome) / **Storage** (Firefox) → **Local Storage** → `https://glovoapp.com`.
-3. Copy the value of the key **`glovo_refresh_token`**.
+3. Copy the value of the key **`glovo_refresh_token`** in full. Current tokens can have the format `dh:<opaque>:<JWT>`: keep **all three parts**, including `dh:` and the opaque middle part. Remove only surrounding JSON double quotes if your browser displays a quoted value. The integration accepts surrounding whitespace and JSON string quotes; it does not repair malformed or truncated tokens. An access token (often `dh:<JWT>`) is not a refresh token.
+4. In DevTools → **Network**, open the Glovo orders page or reload it, then select a successful request to `api.glovoapp.com` (for example `orders-list` or `oauth/refresh`). Under **Request Headers**, copy the complete value of **`Glovo-Device-Urn`** from that same signed-in browser session. Header names are case insensitive. Do not copy a response header, invent a UUID or use another browser's device URN.
 
-This long-lived token is exchanged for a short-lived access token by the integration; you only need to provide it once.
+For [Glovo Bulgaria / Sofia](https://glovoapp.com/en/bg/sofia), use that site's signed-in session. Newer device-bound sessions require both the refresh token and registered device URN. The integration sends `Glovo-App-Type: customer` automatically when a device URN is supplied, together with `Glovo-Device-Urn`, on refresh and order requests. No location headers are needed.
+
+The refresh token is exchanged for a short-lived access token. Glovo may rotate the refresh token; the integration stores the replacement and device context across restarts. A previously copied browser token may later become stale. Treat tokens and the device URN as private credentials: do not post them in issues, logs or screenshots.
 
 ## Configuration
 
 1. Settings → **Devices & Services** → **Add Integration** → **Glovo**
-2. Paste the **refresh token** and set the **update interval** (seconds, default `15`)
-3. Submit — the token is validated immediately. An invalid token is rejected right away.
+2. Paste the **whole refresh token**, the **registered browser device URN** from the same session, and set the **update interval** (seconds, default `15`). The device field is optional for legacy sessions that still work without it.
+3. Submit — the session is validated immediately. If authentication fails, check both the current full refresh token and matching device URN; this error does not necessarily mean your password is wrong.
 
-Use **Configure** (Options) later to change the update interval, or to paste a new refresh token (leave the token field empty to keep the current one).
+Use **Configure** (Options) later to change the update interval or browser session. Leave the refresh token empty to keep the stored one. The device URN is prefilled: leave it unchanged to keep it, replace it when switching browser sessions, or clear it for a legacy session. Changing only the device URN validates it against the stored refresh token. Reauthentication also keeps the saved device URN unless you change or clear it.
 
 > Only a single Glovo account (one integration entry) is supported.
 
@@ -233,7 +242,7 @@ The integration calls the Glovo customer API and builds a flat summary of the mo
 ## Requirements
 
 - Home Assistant `2024.12.0` or newer
-- A Glovo account and its `glovo_refresh_token` (see above)
+- A Glovo account, its complete `glovo_refresh_token` and, for device-bound sessions, the matching `Glovo-Device-Urn` (see above)
 - Outbound internet access to `api.glovoapp.com`
 
 ## Disclaimer
@@ -243,6 +252,10 @@ This is an unofficial integration that uses Glovo's private customer API and is 
 ## License
 
 GPLv3 License
+
+## Development checks
+
+Run the offline regression tests with `python3 -m unittest discover -s tests -v`. They use synthetic credentials and mocked HTTP/HA interfaces and require only the Python standard library. The flow/coordinator tests exercise the integration's code with small Home Assistant stubs; they do not replace testing inside a running Home Assistant installation. No test makes a live API request. The Validate workflow also runs hassfest and HACS validation.
 
 ## Support the Developer and the Project
 

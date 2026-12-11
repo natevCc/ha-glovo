@@ -3,22 +3,24 @@
     "step": {
       "user": {
         "title": "Glovo",
-        "description": "Plak het refresh-token van glovoapp.com (localStorage-sleutel `glovo_refresh_token`).",
+        "description": "Plak het refresh-token van glovoapp.com (localStorage-sleutel `glovo_refresh_token`). For device-bound sessions, also copy Glovo-Device-Urn from request headers in the same browser session. Keep the whole refresh token, including dh: and the middle part.",
         "data": {
           "refresh_token": "Refresh-token",
+          "device_urn": "Browser device URN (optional)",
           "scan_interval": "Update-interval (seconden)"
         }
       },
       "reauth_confirm": {
         "title": "Glovo opnieuw verifiëren",
-        "description": "Het opgeslagen token is geweigerd. Plak een nieuw refresh-token van glovoapp.com.",
+        "description": "Het opgeslagen token is geweigerd. Plak een nieuw refresh-token van glovoapp.com. Keep or replace the registered Glovo-Device-Urn from the same browser session.",
         "data": {
-          "refresh_token": "Refresh-token"
+          "refresh_token": "Refresh-token",
+          "device_urn": "Browser device URN (optional)"
         }
       }
     },
     "error": {
-      "invalid_auth": "Ongeldig refresh-token.",
+      "invalid_auth": "Ongeldig refresh-token. Check the whole token and matching Glovo-Device-Urn.",
       "cannot_connect": "Kan geen verbinding maken met Glovo."
     },
     "abort": {
@@ -30,15 +32,16 @@
     "step": {
       "init": {
         "title": "Glovo-opties",
-        "description": "Laat het tokenveld leeg om het huidige token te behouden.",
+        "description": "Laat het tokenveld leeg om het huidige token te behouden. The device URN is prefilled: keep or replace it with Glovo-Device-Urn from the same browser session. Clear it for a legacy session.",
         "data": {
           "scan_interval": "Update-interval (seconden)",
-          "refresh_token": "Nieuw refresh-token (optioneel)"
+          "refresh_token": "Nieuw refresh-token (optioneel)",
+          "device_urn": "Browser device URN (optional)"
         }
       }
     },
     "error": {
-      "invalid_auth": "Ongeldig refresh-token.",
+      "invalid_auth": "Ongeldig refresh-token. Check the whole token and matching Glovo-Device-Urn.",
       "cannot_connect": "Kan geen verbinding maken met Glovo."
     }
   },

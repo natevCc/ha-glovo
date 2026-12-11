@@ -3,22 +3,24 @@
     "step": {
       "user": {
         "title": "Glovo",
-        "description": "Límdu inn endurnýjunartókenið frá glovoapp.com (localStorage-lykillinn `glovo_refresh_token`).",
+        "description": "Límdu inn endurnýjunartókenið frá glovoapp.com (localStorage-lykillinn `glovo_refresh_token`). For device-bound sessions, also copy Glovo-Device-Urn from request headers in the same browser session. Keep the whole refresh token, including dh: and the middle part.",
         "data": {
           "refresh_token": "Endurnýjunartóken",
+          "device_urn": "Browser device URN (optional)",
           "scan_interval": "Uppfærslubil (sekúndur)"
         }
       },
       "reauth_confirm": {
         "title": "Auðkenna Glovo aftur",
-        "description": "Vistaða tókeninu var hafnað. Límdu inn nýtt endurnýjunartóken frá glovoapp.com.",
+        "description": "Vistaða tókeninu var hafnað. Límdu inn nýtt endurnýjunartóken frá glovoapp.com. Keep or replace the registered Glovo-Device-Urn from the same browser session.",
         "data": {
-          "refresh_token": "Endurnýjunartóken"
+          "refresh_token": "Endurnýjunartóken",
+          "device_urn": "Browser device URN (optional)"
         }
       }
     },
     "error": {
-      "invalid_auth": "Ógilt endurnýjunartóken.",
+      "invalid_auth": "Ógilt endurnýjunartóken. Check the whole token and matching Glovo-Device-Urn.",
       "cannot_connect": "Tókst ekki að tengjast Glovo."
     },
     "abort": {
@@ -30,15 +32,16 @@
     "step": {
       "init": {
         "title": "Glovo-stillingar",
-        "description": "Skildu tóken-reitinn eftir auðan til að halda núverandi tókeni.",
+        "description": "Skildu tóken-reitinn eftir auðan til að halda núverandi tókeni. The device URN is prefilled: keep or replace it with Glovo-Device-Urn from the same browser session. Clear it for a legacy session.",
         "data": {
           "scan_interval": "Uppfærslubil (sekúndur)",
-          "refresh_token": "Nýtt endurnýjunartóken (valfrjálst)"
+          "refresh_token": "Nýtt endurnýjunartóken (valfrjálst)",
+          "device_urn": "Browser device URN (optional)"
         }
       }
     },
     "error": {
-      "invalid_auth": "Ógilt endurnýjunartóken.",
+      "invalid_auth": "Ógilt endurnýjunartóken. Check the whole token and matching Glovo-Device-Urn.",
       "cannot_connect": "Tókst ekki að tengjast Glovo."
     }
   },

@@ -3,22 +3,24 @@
     "step": {
       "user": {
         "title": "Glovo",
-        "description": "Įklijuokite atnaujinimo prieigos raktą iš glovoapp.com (localStorage raktas `glovo_refresh_token`).",
+        "description": "Įklijuokite atnaujinimo prieigos raktą iš glovoapp.com (localStorage raktas `glovo_refresh_token`). For device-bound sessions, also copy Glovo-Device-Urn from request headers in the same browser session. Keep the whole refresh token, including dh: and the middle part.",
         "data": {
           "refresh_token": "Atnaujinimo prieigos raktas",
+          "device_urn": "Browser device URN (optional)",
           "scan_interval": "Atnaujinimo intervalas (sekundėmis)"
         }
       },
       "reauth_confirm": {
         "title": "Iš naujo autentifikuoti Glovo",
-        "description": "Išsaugotas prieigos raktas buvo atmestas. Įklijuokite naują atnaujinimo prieigos raktą iš glovoapp.com.",
+        "description": "Išsaugotas prieigos raktas buvo atmestas. Įklijuokite naują atnaujinimo prieigos raktą iš glovoapp.com. Keep or replace the registered Glovo-Device-Urn from the same browser session.",
         "data": {
-          "refresh_token": "Atnaujinimo prieigos raktas"
+          "refresh_token": "Atnaujinimo prieigos raktas",
+          "device_urn": "Browser device URN (optional)"
         }
       }
     },
     "error": {
-      "invalid_auth": "Netinkamas atnaujinimo prieigos raktas.",
+      "invalid_auth": "Netinkamas atnaujinimo prieigos raktas. Check the whole token and matching Glovo-Device-Urn.",
       "cannot_connect": "Nepavyko prisijungti prie Glovo."
     },
     "abort": {
@@ -30,15 +32,16 @@
     "step": {
       "init": {
         "title": "Glovo parinktys",
-        "description": "Palikite prieigos rakto lauką tuščią, kad išliktų dabartinis.",
+        "description": "Palikite prieigos rakto lauką tuščią, kad išliktų dabartinis. The device URN is prefilled: keep or replace it with Glovo-Device-Urn from the same browser session. Clear it for a legacy session.",
         "data": {
           "scan_interval": "Atnaujinimo intervalas (sekundėmis)",
-          "refresh_token": "Naujas atnaujinimo prieigos raktas (neprivaloma)"
+          "refresh_token": "Naujas atnaujinimo prieigos raktas (neprivaloma)",
+          "device_urn": "Browser device URN (optional)"
         }
       }
     },
     "error": {
-      "invalid_auth": "Netinkamas atnaujinimo prieigos raktas.",
+      "invalid_auth": "Netinkamas atnaujinimo prieigos raktas. Check the whole token and matching Glovo-Device-Urn.",
       "cannot_connect": "Nepavyko prisijungti prie Glovo."
     }
   },

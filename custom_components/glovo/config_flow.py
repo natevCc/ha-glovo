@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import logging
 from collections.abc import Mapping
 from typing import Any
 
@@ -18,6 +17,7 @@ from homeassistant.helpers import selector
 
 from . import glovo
 from .const import (
+    CONF_DEVICE_URN,
     CONF_REFRESH_TOKEN,
     CONF_SCAN_INTERVAL,
     CONF_TOKEN,
@@ -27,8 +27,6 @@ from .const import (
     MIN_SCAN_INTERVAL,
 )
 from .coordinator import GlovoConfigEntry
-
-_LOGGER = logging.getLogger(__name__)
 
 _REFRESH_TOKEN_SELECTOR = selector.TextSelector(
     selector.TextSelectorConfig(type=selector.TextSelectorType.PASSWORD)
@@ -47,18 +45,22 @@ def _scan_interval_selector() -> selector.NumberSelector:
     )
 
 
-async def _validate_refresh_token(hass, refresh_token: str) -> tuple[str | None, str | None]:
+async def _validate_refresh_token(
+    hass, refresh_token: str, device_urn: str | None = None
+) -> tuple[str | None, str | None]:
     """Validate a refresh token. Returns (token_json, error_code)."""
     try:
         token_json = await hass.async_add_executor_job(
-            glovo.build_token_json, refresh_token
+            glovo.build_token_json, refresh_token, device_urn
         )
+    except ValueError:
+        return None, "invalid_auth"
     except glovo.GlovoApiError as err:
         if err.status in (400, 401, 403):
             return None, "invalid_auth"
         return None, "cannot_connect"
     except Exception:  # noqa: BLE001 - surface any failure as a flow error
-        _LOGGER.exception("Unexpected error validating Glovo refresh token")
+        # Do not log exceptions from authentication: they may contain secrets.
         return None, "cannot_connect"
     return token_json, None
 
@@ -84,7 +86,9 @@ class GlovoConfigFlow(ConfigFlow, domain=DOMAIN):
         errors: dict[str, str] = {}
         if user_input is not None:
             token_json, error = await _validate_refresh_token(
-                self.hass, user_input[CONF_REFRESH_TOKEN]
+                self.hass,
+                user_input[CONF_REFRESH_TOKEN],
+                user_input.get(CONF_DEVICE_URN),
             )
             if error:
                 errors["base"] = error
@@ -104,6 +108,7 @@ class GlovoConfigFlow(ConfigFlow, domain=DOMAIN):
             data_schema=vol.Schema(
                 {
                     vol.Required(CONF_REFRESH_TOKEN): _REFRESH_TOKEN_SELECTOR,
+                    vol.Optional(CONF_DEVICE_URN): _REFRESH_TOKEN_SELECTOR,
                     vol.Required(
                         CONF_SCAN_INTERVAL, default=DEFAULT_SCAN_INTERVAL
                     ): _scan_interval_selector(),
@@ -122,15 +127,19 @@ class GlovoConfigFlow(ConfigFlow, domain=DOMAIN):
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
         """Ask the user for a new refresh token."""
+        entry = self._get_reauth_entry()
+        device_urn = glovo.parse_token_json(entry.data[CONF_TOKEN]).get(
+            CONF_DEVICE_URN, ""
+        )
         errors: dict[str, str] = {}
         if user_input is not None:
+            device_urn = user_input.get(CONF_DEVICE_URN, device_urn)
             token_json, error = await _validate_refresh_token(
-                self.hass, user_input[CONF_REFRESH_TOKEN]
+                self.hass, user_input[CONF_REFRESH_TOKEN], device_urn
             )
             if error:
                 errors["base"] = error
             else:
-                entry = self._get_reauth_entry()
                 return self.async_update_reload_and_abort(
                     entry,
                     data={**entry.data, CONF_TOKEN: token_json},
@@ -139,14 +148,19 @@ class GlovoConfigFlow(ConfigFlow, domain=DOMAIN):
         return self.async_show_form(
             step_id="reauth_confirm",
             data_schema=vol.Schema(
-                {vol.Required(CONF_REFRESH_TOKEN): _REFRESH_TOKEN_SELECTOR}
+                {
+                    vol.Required(CONF_REFRESH_TOKEN): _REFRESH_TOKEN_SELECTOR,
+                    vol.Optional(
+                        CONF_DEVICE_URN, default=device_urn
+                    ): _REFRESH_TOKEN_SELECTOR,
+                }
             ),
             errors=errors,
         )
 
 
 class GlovoOptionsFlow(OptionsFlow):
-    """Handle Glovo options: scan interval and optional refresh token change."""
+    """Handle Glovo options: scan interval and browser session changes."""
 
     async def async_step_init(
         self, user_input: dict[str, Any] | None = None
@@ -156,12 +170,17 @@ class GlovoOptionsFlow(OptionsFlow):
         current_interval = self.config_entry.options.get(
             CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL
         )
+        state = glovo.parse_token_json(self.config_entry.data[CONF_TOKEN])
+        device_urn = state.get(CONF_DEVICE_URN, "")
 
         if user_input is not None:
             refresh_token = (user_input.get(CONF_REFRESH_TOKEN) or "").strip()
-            if refresh_token:
+            device_urn = user_input.get(CONF_DEVICE_URN, device_urn).strip()
+            if refresh_token or device_urn != state.get(CONF_DEVICE_URN, ""):
                 token_json, error = await _validate_refresh_token(
-                    self.hass, refresh_token
+                    self.hass,
+                    refresh_token or state.get(CONF_REFRESH_TOKEN, ""),
+                    device_urn,
                 )
                 if error:
                     errors["base"] = error
@@ -183,6 +202,9 @@ class GlovoOptionsFlow(OptionsFlow):
                         CONF_SCAN_INTERVAL, default=current_interval
                     ): _scan_interval_selector(),
                     vol.Optional(CONF_REFRESH_TOKEN): _REFRESH_TOKEN_SELECTOR,
+                    vol.Optional(
+                        CONF_DEVICE_URN, default=device_urn
+                    ): _REFRESH_TOKEN_SELECTOR,
                 }
             ),
             errors=errors,

@@ -3,22 +3,24 @@
     "step": {
       "user": {
         "title": "Glovo",
-        "description": "Cole o token de atualização do glovoapp.com (chave de localStorage `glovo_refresh_token`).",
+        "description": "Cole o token de atualização do glovoapp.com (chave de localStorage `glovo_refresh_token`). For device-bound sessions, also copy Glovo-Device-Urn from request headers in the same browser session. Keep the whole refresh token, including dh: and the middle part.",
         "data": {
           "refresh_token": "Token de atualização",
+          "device_urn": "Browser device URN (optional)",
           "scan_interval": "Intervalo de atualização (segundos)"
         }
       },
       "reauth_confirm": {
         "title": "Reautenticar o Glovo",
-        "description": "O token guardado foi rejeitado. Cole um novo token de atualização do glovoapp.com.",
+        "description": "O token guardado foi rejeitado. Cole um novo token de atualização do glovoapp.com. Keep or replace the registered Glovo-Device-Urn from the same browser session.",
         "data": {
-          "refresh_token": "Token de atualização"
+          "refresh_token": "Token de atualização",
+          "device_urn": "Browser device URN (optional)"
         }
       }
     },
     "error": {
-      "invalid_auth": "Token de atualização inválido.",
+      "invalid_auth": "Token de atualização inválido. Check the whole token and matching Glovo-Device-Urn.",
       "cannot_connect": "Falha ao ligar ao Glovo."
     },
     "abort": {
@@ -30,15 +32,16 @@
     "step": {
       "init": {
         "title": "Opções do Glovo",
-        "description": "Deixe o campo do token vazio para manter o atual.",
+        "description": "Deixe o campo do token vazio para manter o atual. The device URN is prefilled: keep or replace it with Glovo-Device-Urn from the same browser session. Clear it for a legacy session.",
         "data": {
           "scan_interval": "Intervalo de atualização (segundos)",
-          "refresh_token": "Novo token de atualização (opcional)"
+          "refresh_token": "Novo token de atualização (opcional)",
+          "device_urn": "Browser device URN (optional)"
         }
       }
     },
     "error": {
-      "invalid_auth": "Token de atualização inválido.",
+      "invalid_auth": "Token de atualização inválido. Check the whole token and matching Glovo-Device-Urn.",
       "cannot_connect": "Falha ao ligar ao Glovo."
     }
   },

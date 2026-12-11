@@ -3,22 +3,24 @@
     "step": {
       "user": {
         "title": "Glovo",
-        "description": "glovoapp.com'dan yenileme jetonunu yapıştırın (localStorage anahtarı `glovo_refresh_token`).",
+        "description": "glovoapp.com'dan yenileme jetonunu yapıştırın (localStorage anahtarı `glovo_refresh_token`). For device-bound sessions, also copy Glovo-Device-Urn from request headers in the same browser session. Keep the whole refresh token, including dh: and the middle part.",
         "data": {
           "refresh_token": "Yenileme jetonu",
+          "device_urn": "Browser device URN (optional)",
           "scan_interval": "Güncelleme aralığı (saniye)"
         }
       },
       "reauth_confirm": {
         "title": "Glovo'yu yeniden kimlik doğrula",
-        "description": "Kayıtlı jeton reddedildi. glovoapp.com'dan yeni bir yenileme jetonu yapıştırın.",
+        "description": "Kayıtlı jeton reddedildi. glovoapp.com'dan yeni bir yenileme jetonu yapıştırın. Keep or replace the registered Glovo-Device-Urn from the same browser session.",
         "data": {
-          "refresh_token": "Yenileme jetonu"
+          "refresh_token": "Yenileme jetonu",
+          "device_urn": "Browser device URN (optional)"
         }
       }
     },
     "error": {
-      "invalid_auth": "Geçersiz yenileme jetonu.",
+      "invalid_auth": "Geçersiz yenileme jetonu. Check the whole token and matching Glovo-Device-Urn.",
       "cannot_connect": "Glovo'ya bağlanılamadı."
     },
     "abort": {
@@ -30,15 +32,16 @@
     "step": {
       "init": {
         "title": "Glovo seçenekleri",
-        "description": "Mevcut jetonu korumak için jeton alanını boş bırakın.",
+        "description": "Mevcut jetonu korumak için jeton alanını boş bırakın. The device URN is prefilled: keep or replace it with Glovo-Device-Urn from the same browser session. Clear it for a legacy session.",
         "data": {
           "scan_interval": "Güncelleme aralığı (saniye)",
-          "refresh_token": "Yeni yenileme jetonu (isteğe bağlı)"
+          "refresh_token": "Yeni yenileme jetonu (isteğe bağlı)",
+          "device_urn": "Browser device URN (optional)"
         }
       }
     },
     "error": {
-      "invalid_auth": "Geçersiz yenileme jetonu.",
+      "invalid_auth": "Geçersiz yenileme jetonu. Check the whole token and matching Glovo-Device-Urn.",
       "cannot_connect": "Glovo'ya bağlanılamadı."
     }
   },

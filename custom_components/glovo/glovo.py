@@ -7,7 +7,11 @@ The website stores an access token (JWT, ~20 min TTL) in the cookie
 `glovo_auth_info` and a long-lived refresh token in localStorage
 (`glovo_refresh_token`). This client keeps both in a JSON string:
 
-    {"access_token": "...", "refresh_token": "...", "expires_at": 1780851244}
+    {"access_token": "...", "refresh_token": "...", "expires_at": 1780851244,
+     "device_urn": "..."}
+
+device_urn is optional for older sessions. When present it must be the registered
+Glovo-Device-Urn from the same browser session as the refresh token.
 
 Library functions accept this JSON as a string and return an updated JSON
 string (even when the token was not refreshed). File I/O is CLI-only.
@@ -330,7 +334,8 @@ class GlovoApiError(RuntimeError):
     def __init__(self, status: int, body: Any):
         self.status = status
         self.body = body
-        super().__init__(f"Glovo API error {status}: {body}")
+        # API bodies may contain credentials or personal account data.
+        super().__init__(f"Glovo API error {status}")
 
 
 def _decode_jwt_payload(token: str) -> dict[str, Any]:
@@ -358,6 +363,34 @@ def dump_token_json(state: dict[str, Any]) -> str:
     return json.dumps(state, ensure_ascii=False, indent=2) + "\n"
 
 
+def normalize_refresh_token(refresh_token: str) -> str:
+    """Accept surrounding whitespace and a JSON-quoted storage value only.
+
+    The complete token is opaque: never split it at colons or remove prefixes.
+    Embedded whitespace and malformed quoted values are rejected.
+    """
+    token = refresh_token.strip()
+    if token.startswith('"'):
+        try:
+            token = json.loads(token)
+        except json.JSONDecodeError:
+            raise ValueError("Invalid refresh token format") from None
+        if not isinstance(token, str):
+            raise ValueError("Invalid refresh token format")
+        token = token.strip()
+    if not token or any(char.isspace() or char in "\"'" for char in token):
+        raise ValueError("Invalid refresh token format")
+    return token
+
+
+def normalize_device_urn(device_urn: str | None) -> str | None:
+    """Trim a pasted header value without accepting embedded whitespace."""
+    value = (device_urn or "").strip()
+    if any(ord(char) < 33 or ord(char) > 126 for char in value):
+        raise ValueError("Invalid device URN format")
+    return value or None
+
+
 def _load_token_file(token_file: Path) -> str:
     if not token_file.exists():
         return dump_token_json({})
@@ -374,6 +407,7 @@ def _request_json(
     url: str,
     *,
     access_token: str | None = None,
+    device_urn: str | None = None,
     body: dict[str, Any] | None = None,
 ) -> Any:
     headers = {
@@ -382,6 +416,9 @@ def _request_json(
     }
     if access_token:
         headers["Authorization"] = access_token
+    if device_urn := normalize_device_urn(device_urn):
+        headers["Glovo-App-Type"] = "customer"
+        headers["Glovo-Device-Urn"] = device_urn
 
     data = None if body is None else json.dumps(body).encode("utf-8")
     request = urllib.request.Request(url, data=data, headers=headers, method=method)
@@ -399,34 +436,49 @@ def _request_json(
         raise GlovoApiError(exc.code, payload) from exc
 
 
-def refresh_access_token(refresh_token: str) -> tuple[str, str, int]:
+def refresh_access_token(
+    refresh_token: str, device_urn: str | None = None
+) -> tuple[str, str, int]:
     data = _request_json(
         "POST",
         f"{API_URL}/oauth/refresh",
-        body={"refreshToken": refresh_token},
+        body={"refreshToken": normalize_refresh_token(refresh_token)},
+        device_urn=device_urn,
     )
+    if not isinstance(data, dict):
+        raise RuntimeError("Unexpected Glovo refresh response")
     access_token = data.get("accessToken")
     new_refresh_token = data.get("refreshToken")
-    if not access_token or not new_refresh_token:
-        raise RuntimeError(f"Unexpected refresh response: {data}")
+    if (
+        not isinstance(access_token, str)
+        or not access_token
+        or not isinstance(new_refresh_token, str)
+        or not new_refresh_token
+    ):
+        raise RuntimeError("Unexpected Glovo refresh response")
     return access_token, new_refresh_token, _access_token_expires_at(access_token)
 
 
-def build_token_json(refresh_token: str) -> str:
+def build_token_json(refresh_token: str, device_urn: str | None = None) -> str:
     """Build a fresh token JSON string from a bare refresh token.
 
     Performs a refresh against the API, so it validates the refresh token and
     returns a complete state ({"access_token", "refresh_token", "expires_at"}).
+    The optional registered device_urn is included in that state.
     Raises GlovoApiError / RuntimeError when the refresh token is invalid.
     """
-    access_token, new_refresh_token, expires_at = refresh_access_token(refresh_token)
-    return dump_token_json(
-        {
-            "access_token": access_token,
-            "refresh_token": new_refresh_token,
-            "expires_at": expires_at,
-        }
+    device_urn = normalize_device_urn(device_urn)
+    access_token, new_refresh_token, expires_at = refresh_access_token(
+        refresh_token, device_urn
     )
+    state = {
+        "access_token": access_token,
+        "refresh_token": new_refresh_token,
+        "expires_at": expires_at,
+    }
+    if device_urn:
+        state["device_urn"] = device_urn
+    return dump_token_json(state)
 
 
 def ensure_access_token(
@@ -460,12 +512,17 @@ def ensure_access_token(
             "Refresh token is required in token JSON under key 'refresh_token'"
         )
 
-    access_token, new_refresh_token, new_expires_at = refresh_access_token(refresh_token)
-    state = {
-        "access_token": access_token,
-        "refresh_token": new_refresh_token,
-        "expires_at": new_expires_at,
-    }
+    access_token, new_refresh_token, new_expires_at = refresh_access_token(
+        refresh_token, state.get("device_urn")
+    )
+    # Keep session context (and future fields) through refresh token rotation.
+    state.update(
+        {
+            "access_token": access_token,
+            "refresh_token": new_refresh_token,
+            "expires_at": new_expires_at,
+        }
+    )
     return access_token, dump_token_json(state)
 
 
@@ -483,7 +540,12 @@ def _authed_get(
     url = f"{API_URL}{path}"
     if query:
         url = f"{url}?{urllib.parse.urlencode(query)}"
-    return _request_json("GET", url, access_token=access_token), token_json
+    return _request_json(
+        "GET",
+        url,
+        access_token=access_token,
+        device_urn=parse_token_json(token_json).get("device_urn"),
+    ), token_json
 
 
 def get_orders_list(
@@ -1802,10 +1864,10 @@ def main(argv: list[str] | None = None) -> int:
         emit(data)
         return 0
     except GlovoApiError as exc:
-        print(json.dumps(exc.body, ensure_ascii=False, indent=2), file=sys.stderr)
+        print(str(exc), file=sys.stderr)
         return 1
     except Exception as exc:
-        print(str(exc), file=sys.stderr)
+        print(f"Glovo request failed ({type(exc).__name__})", file=sys.stderr)
         return 1
 
 

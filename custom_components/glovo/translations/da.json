@@ -3,22 +3,24 @@
     "step": {
       "user": {
         "title": "Glovo",
-        "description": "Indsæt opdateringstokenet fra glovoapp.com (localStorage-nøglen `glovo_refresh_token`).",
+        "description": "Indsæt opdateringstokenet fra glovoapp.com (localStorage-nøglen `glovo_refresh_token`). For device-bound sessions, also copy Glovo-Device-Urn from request headers in the same browser session. Keep the whole refresh token, including dh: and the middle part.",
         "data": {
           "refresh_token": "Opdateringstoken",
+          "device_urn": "Browser device URN (optional)",
           "scan_interval": "Opdateringsinterval (sekunder)"
         }
       },
       "reauth_confirm": {
         "title": "Godkend Glovo igen",
-        "description": "Det gemte token blev afvist. Indsæt et nyt opdateringstoken fra glovoapp.com.",
+        "description": "Det gemte token blev afvist. Indsæt et nyt opdateringstoken fra glovoapp.com. Keep or replace the registered Glovo-Device-Urn from the same browser session.",
         "data": {
-          "refresh_token": "Opdateringstoken"
+          "refresh_token": "Opdateringstoken",
+          "device_urn": "Browser device URN (optional)"
         }
       }
     },
     "error": {
-      "invalid_auth": "Ugyldigt opdateringstoken.",
+      "invalid_auth": "Ugyldigt opdateringstoken. Check the whole token and matching Glovo-Device-Urn.",
       "cannot_connect": "Kunne ikke oprette forbindelse til Glovo."
     },
     "abort": {
@@ -30,15 +32,16 @@
     "step": {
       "init": {
         "title": "Glovo-indstillinger",
-        "description": "Lad token-feltet stå tomt for at beholde det nuværende.",
+        "description": "Lad token-feltet stå tomt for at beholde det nuværende. The device URN is prefilled: keep or replace it with Glovo-Device-Urn from the same browser session. Clear it for a legacy session.",
         "data": {
           "scan_interval": "Opdateringsinterval (sekunder)",
-          "refresh_token": "Nyt opdateringstoken (valgfrit)"
+          "refresh_token": "Nyt opdateringstoken (valgfrit)",
+          "device_urn": "Browser device URN (optional)"
         }
       }
     },
     "error": {
-      "invalid_auth": "Ugyldigt opdateringstoken.",
+      "invalid_auth": "Ugyldigt opdateringstoken. Check the whole token and matching Glovo-Device-Urn.",
       "cannot_connect": "Kunne ikke oprette forbindelse til Glovo."
     }
   },

@@ -3,22 +3,24 @@
     "step": {
       "user": {
         "title": "Glovo",
-        "description": "glovoapp.com의 리프레시 토큰을 붙여넣으세요 (localStorage 키 `glovo_refresh_token`).",
+        "description": "glovoapp.com의 리프레시 토큰을 붙여넣으세요 (localStorage 키 `glovo_refresh_token`). For device-bound sessions, also copy Glovo-Device-Urn from request headers in the same browser session. Keep the whole refresh token, including dh: and the middle part.",
         "data": {
           "refresh_token": "리프레시 토큰",
+          "device_urn": "Browser device URN (optional)",
           "scan_interval": "업데이트 간격 (초)"
         }
       },
       "reauth_confirm": {
         "title": "Glovo 재인증",
-        "description": "저장된 토큰이 거부되었습니다. glovoapp.com에서 새 리프레시 토큰을 붙여넣으세요.",
+        "description": "저장된 토큰이 거부되었습니다. glovoapp.com에서 새 리프레시 토큰을 붙여넣으세요. Keep or replace the registered Glovo-Device-Urn from the same browser session.",
         "data": {
-          "refresh_token": "리프레시 토큰"
+          "refresh_token": "리프레시 토큰",
+          "device_urn": "Browser device URN (optional)"
         }
       }
     },
     "error": {
-      "invalid_auth": "리프레시 토큰이 잘못되었습니다.",
+      "invalid_auth": "리프레시 토큰이 잘못되었습니다. Check the whole token and matching Glovo-Device-Urn.",
       "cannot_connect": "Glovo에 연결하지 못했습니다."
     },
     "abort": {
@@ -30,15 +32,16 @@
     "step": {
       "init": {
         "title": "Glovo 옵션",
-        "description": "현재 토큰을 유지하려면 토큰 필드를 비워 두세요.",
+        "description": "현재 토큰을 유지하려면 토큰 필드를 비워 두세요. The device URN is prefilled: keep or replace it with Glovo-Device-Urn from the same browser session. Clear it for a legacy session.",
         "data": {
           "scan_interval": "업데이트 간격 (초)",
-          "refresh_token": "새 리프레시 토큰 (선택 사항)"
+          "refresh_token": "새 리프레시 토큰 (선택 사항)",
+          "device_urn": "Browser device URN (optional)"
         }
       }
     },
     "error": {
-      "invalid_auth": "리프레시 토큰이 잘못되었습니다.",
+      "invalid_auth": "리프레시 토큰이 잘못되었습니다. Check the whole token and matching Glovo-Device-Urn.",
       "cannot_connect": "Glovo에 연결하지 못했습니다."
     }
   },

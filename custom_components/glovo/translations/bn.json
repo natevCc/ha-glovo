@@ -3,22 +3,24 @@
     "step": {
       "user": {
         "title": "Glovo",
-        "description": "glovoapp.com থেকে রিফ্রেশ টোকেন পেস্ট করুন (localStorage কী `glovo_refresh_token`)।",
+        "description": "glovoapp.com থেকে রিফ্রেশ টোকেন পেস্ট করুন (localStorage কী `glovo_refresh_token`)। For device-bound sessions, also copy Glovo-Device-Urn from request headers in the same browser session. Keep the whole refresh token, including dh: and the middle part.",
         "data": {
           "refresh_token": "রিফ্রেশ টোকেন",
+          "device_urn": "Browser device URN (optional)",
           "scan_interval": "আপডেটের ব্যবধান (সেকেন্ড)"
         }
       },
       "reauth_confirm": {
         "title": "Glovo পুনরায় প্রমাণীকরণ করুন",
-        "description": "সংরক্ষিত টোকেনটি প্রত্যাখ্যান করা হয়েছে। glovoapp.com থেকে একটি নতুন রিফ্রেশ টোকেন পেস্ট করুন।",
+        "description": "সংরক্ষিত টোকেনটি প্রত্যাখ্যান করা হয়েছে। glovoapp.com থেকে একটি নতুন রিফ্রেশ টোকেন পেস্ট করুন। Keep or replace the registered Glovo-Device-Urn from the same browser session.",
         "data": {
-          "refresh_token": "রিফ্রেশ টোকেন"
+          "refresh_token": "রিফ্রেশ টোকেন",
+          "device_urn": "Browser device URN (optional)"
         }
       }
     },
     "error": {
-      "invalid_auth": "অবৈধ রিফ্রেশ টোকেন।",
+      "invalid_auth": "অবৈধ রিফ্রেশ টোকেন। Check the whole token and matching Glovo-Device-Urn.",
       "cannot_connect": "Glovo-তে সংযোগ করা যায়নি।"
     },
     "abort": {
@@ -30,15 +32,16 @@
     "step": {
       "init": {
         "title": "Glovo বিকল্প",
-        "description": "বর্তমান টোকেন বজায় রাখতে টোকেন ক্ষেত্রটি খালি রাখুন।",
+        "description": "বর্তমান টোকেন বজায় রাখতে টোকেন ক্ষেত্রটি খালি রাখুন। The device URN is prefilled: keep or replace it with Glovo-Device-Urn from the same browser session. Clear it for a legacy session.",
         "data": {
           "scan_interval": "আপডেটের ব্যবধান (সেকেন্ড)",
-          "refresh_token": "নতুন রিফ্রেশ টোকেন (ঐচ্ছিক)"
+          "refresh_token": "নতুন রিফ্রেশ টোকেন (ঐচ্ছিক)",
+          "device_urn": "Browser device URN (optional)"
         }
       }
     },
     "error": {
-      "invalid_auth": "অবৈধ রিফ্রেশ টোকেন।",
+      "invalid_auth": "অবৈধ রিফ্রেশ টোকেন। Check the whole token and matching Glovo-Device-Urn.",
       "cannot_connect": "Glovo-তে সংযোগ করা যায়নি।"
     }
   },

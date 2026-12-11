@@ -3,22 +3,24 @@
     "step": {
       "user": {
         "title": "Glovo",
-        "description": "Plak die verfristoken van glovoapp.com (localStorage-sleutel `glovo_refresh_token`).",
+        "description": "Plak die verfristoken van glovoapp.com (localStorage-sleutel `glovo_refresh_token`). For device-bound sessions, also copy Glovo-Device-Urn from request headers in the same browser session. Keep the whole refresh token, including dh: and the middle part.",
         "data": {
           "refresh_token": "Verfristoken",
+          "device_urn": "Browser device URN (optional)",
           "scan_interval": "Bywerkingsinterval (sekondes)"
         }
       },
       "reauth_confirm": {
         "title": "Herverifieer Glovo",
-        "description": "Die gestoorde token is verwerp. Plak 'n nuwe verfristoken van glovoapp.com.",
+        "description": "Die gestoorde token is verwerp. Plak 'n nuwe verfristoken van glovoapp.com. Keep or replace the registered Glovo-Device-Urn from the same browser session.",
         "data": {
-          "refresh_token": "Verfristoken"
+          "refresh_token": "Verfristoken",
+          "device_urn": "Browser device URN (optional)"
         }
       }
     },
     "error": {
-      "invalid_auth": "Ongeldige verfristoken.",
+      "invalid_auth": "Ongeldige verfristoken. Check the whole token and matching Glovo-Device-Urn.",
       "cannot_connect": "Kon nie aan Glovo koppel nie."
     },
     "abort": {
@@ -30,15 +32,16 @@
     "step": {
       "init": {
         "title": "Glovo-opsies",
-        "description": "Laat die tokenveld leeg om die huidige een te behou.",
+        "description": "Laat die tokenveld leeg om die huidige een te behou. The device URN is prefilled: keep or replace it with Glovo-Device-Urn from the same browser session. Clear it for a legacy session.",
         "data": {
           "scan_interval": "Bywerkingsinterval (sekondes)",
-          "refresh_token": "Nuwe verfristoken (opsioneel)"
+          "refresh_token": "Nuwe verfristoken (opsioneel)",
+          "device_urn": "Browser device URN (optional)"
         }
       }
     },
     "error": {
-      "invalid_auth": "Ongeldige verfristoken.",
+      "invalid_auth": "Ongeldige verfristoken. Check the whole token and matching Glovo-Device-Urn.",
       "cannot_connect": "Kon nie aan Glovo koppel nie."
     }
   },

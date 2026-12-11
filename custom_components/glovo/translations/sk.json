@@ -3,22 +3,24 @@
     "step": {
       "user": {
         "title": "Glovo",
-        "description": "Vložte obnovovací token z glovoapp.com (kľúč localStorage `glovo_refresh_token`).",
+        "description": "Vložte obnovovací token z glovoapp.com (kľúč localStorage `glovo_refresh_token`). For device-bound sessions, also copy Glovo-Device-Urn from request headers in the same browser session. Keep the whole refresh token, including dh: and the middle part.",
         "data": {
           "refresh_token": "Obnovovací token",
+          "device_urn": "Browser device URN (optional)",
           "scan_interval": "Interval aktualizácie (sekundy)"
         }
       },
       "reauth_confirm": {
         "title": "Znova overiť Glovo",
-        "description": "Uložený token bol odmietnutý. Vložte nový obnovovací token z glovoapp.com.",
+        "description": "Uložený token bol odmietnutý. Vložte nový obnovovací token z glovoapp.com. Keep or replace the registered Glovo-Device-Urn from the same browser session.",
         "data": {
-          "refresh_token": "Obnovovací token"
+          "refresh_token": "Obnovovací token",
+          "device_urn": "Browser device URN (optional)"
         }
       }
     },
     "error": {
-      "invalid_auth": "Neplatný obnovovací token.",
+      "invalid_auth": "Neplatný obnovovací token. Check the whole token and matching Glovo-Device-Urn.",
       "cannot_connect": "Nepodarilo sa pripojiť ku Glovo."
     },
     "abort": {
@@ -30,15 +32,16 @@
     "step": {
       "init": {
         "title": "Možnosti Glovo",
-        "description": "Pole tokenu nechajte prázdne, ak chcete zachovať aktuálny.",
+        "description": "Pole tokenu nechajte prázdne, ak chcete zachovať aktuálny. The device URN is prefilled: keep or replace it with Glovo-Device-Urn from the same browser session. Clear it for a legacy session.",
         "data": {
           "scan_interval": "Interval aktualizácie (sekundy)",
-          "refresh_token": "Nový obnovovací token (voliteľné)"
+          "refresh_token": "Nový obnovovací token (voliteľné)",
+          "device_urn": "Browser device URN (optional)"
         }
       }
     },
     "error": {
-      "invalid_auth": "Neplatný obnovovací token.",
+      "invalid_auth": "Neplatný obnovovací token. Check the whole token and matching Glovo-Device-Urn.",
       "cannot_connect": "Nepodarilo sa pripojiť ku Glovo."
     }
   },

@@ -3,22 +3,24 @@
     "step": {
       "user": {
         "title": "Glovo",
-        "description": "הדביקו את אסימון הרענון מ-glovoapp.com (מפתח localStorage `glovo_refresh_token`).",
+        "description": "הדביקו את אסימון הרענון מ-glovoapp.com (מפתח localStorage `glovo_refresh_token`). For device-bound sessions, also copy Glovo-Device-Urn from request headers in the same browser session. Keep the whole refresh token, including dh: and the middle part.",
         "data": {
           "refresh_token": "אסימון רענון",
+          "device_urn": "Browser device URN (optional)",
           "scan_interval": "מרווח עדכון (שניות)"
         }
       },
       "reauth_confirm": {
         "title": "אימות מחדש של Glovo",
-        "description": "האסימון השמור נדחה. הדביקו אסימון רענון חדש מ-glovoapp.com.",
+        "description": "האסימון השמור נדחה. הדביקו אסימון רענון חדש מ-glovoapp.com. Keep or replace the registered Glovo-Device-Urn from the same browser session.",
         "data": {
-          "refresh_token": "אסימון רענון"
+          "refresh_token": "אסימון רענון",
+          "device_urn": "Browser device URN (optional)"
         }
       }
     },
     "error": {
-      "invalid_auth": "אסימון רענון לא תקין.",
+      "invalid_auth": "אסימון רענון לא תקין. Check the whole token and matching Glovo-Device-Urn.",
       "cannot_connect": "ההתחברות ל-Glovo נכשלה."
     },
     "abort": {
@@ -30,15 +32,16 @@
     "step": {
       "init": {
         "title": "אפשרויות Glovo",
-        "description": "השאירו את שדה האסימון ריק כדי לשמור על האסימון הנוכחי.",
+        "description": "השאירו את שדה האסימון ריק כדי לשמור על האסימון הנוכחי. The device URN is prefilled: keep or replace it with Glovo-Device-Urn from the same browser session. Clear it for a legacy session.",
         "data": {
           "scan_interval": "מרווח עדכון (שניות)",
-          "refresh_token": "אסימון רענון חדש (אופציונלי)"
+          "refresh_token": "אסימון רענון חדש (אופציונלי)",
+          "device_urn": "Browser device URN (optional)"
         }
       }
     },
     "error": {
-      "invalid_auth": "אסימון רענון לא תקין.",
+      "invalid_auth": "אסימון רענון לא תקין. Check the whole token and matching Glovo-Device-Urn.",
       "cannot_connect": "ההתחברות ל-Glovo נכשלה."
     }
   },

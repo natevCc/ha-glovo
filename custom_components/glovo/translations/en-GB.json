@@ -3,22 +3,24 @@
     "step": {
       "user": {
         "title": "Glovo",
-        "description": "Paste the refresh token from glovoapp.com (localStorage key `glovo_refresh_token`).",
+        "description": "Paste the whole glovoapp.com refresh token (localStorage: glovo_refresh_token), including dh: and the middle part. For device-bound sessions, also copy Glovo-Device-Urn from request headers in the same browser session.",
         "data": {
           "refresh_token": "Refresh token",
+          "device_urn": "Browser device URN (optional)",
           "scan_interval": "Update interval (seconds)"
         }
       },
       "reauth_confirm": {
         "title": "Re-authenticate Glovo",
-        "description": "The stored token was rejected. Paste a fresh refresh token from glovoapp.com.",
+        "description": "Paste a fresh, complete refresh token. Keep or replace the registered Glovo-Device-Urn from the same browser session.",
         "data": {
-          "refresh_token": "Refresh token"
+          "refresh_token": "Refresh token",
+          "device_urn": "Browser device URN (optional)"
         }
       }
     },
     "error": {
-      "invalid_auth": "Invalid refresh token.",
+      "invalid_auth": "Refresh token or device context rejected. Check the whole token and matching Glovo-Device-Urn.",
       "cannot_connect": "Failed to connect to Glovo."
     },
     "abort": {
@@ -30,15 +32,16 @@
     "step": {
       "init": {
         "title": "Glovo options",
-        "description": "Leave the refresh token empty to keep the current one.",
+        "description": "Leave the refresh token empty to keep it. The device URN is prefilled: keep it or replace it with Glovo-Device-Urn from request headers in the same browser session. Clear it for a legacy session that works without it.",
         "data": {
           "scan_interval": "Update interval (seconds)",
-          "refresh_token": "New refresh token (optional)"
+          "refresh_token": "New refresh token (optional)",
+          "device_urn": "Browser device URN (optional)"
         }
       }
     },
     "error": {
-      "invalid_auth": "Invalid refresh token.",
+      "invalid_auth": "Refresh token or device context rejected. Check the whole token and matching Glovo-Device-Urn.",
       "cannot_connect": "Failed to connect to Glovo."
     }
   },

@@ -3,22 +3,24 @@
     "step": {
       "user": {
         "title": "Glovo",
-        "description": "粘贴来自 glovoapp.com 的刷新令牌（localStorage 键 `glovo_refresh_token`）。",
+        "description": "粘贴来自 glovoapp.com 的刷新令牌（localStorage 键 `glovo_refresh_token`）。 For device-bound sessions, also copy Glovo-Device-Urn from request headers in the same browser session. Keep the whole refresh token, including dh: and the middle part.",
         "data": {
           "refresh_token": "刷新令牌",
+          "device_urn": "Browser device URN (optional)",
           "scan_interval": "更新间隔（秒）"
         }
       },
       "reauth_confirm": {
         "title": "重新认证 Glovo",
-        "description": "已保存的令牌被拒绝。请粘贴来自 glovoapp.com 的新刷新令牌。",
+        "description": "已保存的令牌被拒绝。请粘贴来自 glovoapp.com 的新刷新令牌。 Keep or replace the registered Glovo-Device-Urn from the same browser session.",
         "data": {
-          "refresh_token": "刷新令牌"
+          "refresh_token": "刷新令牌",
+          "device_urn": "Browser device URN (optional)"
         }
       }
     },
     "error": {
-      "invalid_auth": "刷新令牌无效。",
+      "invalid_auth": "刷新令牌无效。 Check the whole token and matching Glovo-Device-Urn.",
       "cannot_connect": "无法连接到 Glovo。"
     },
     "abort": {
@@ -30,15 +32,16 @@
     "step": {
       "init": {
         "title": "Glovo 选项",
-        "description": "将令牌字段留空以保留当前令牌。",
+        "description": "将令牌字段留空以保留当前令牌。 The device URN is prefilled: keep or replace it with Glovo-Device-Urn from the same browser session. Clear it for a legacy session.",
         "data": {
           "scan_interval": "更新间隔（秒）",
-          "refresh_token": "新的刷新令牌（可选）"
+          "refresh_token": "新的刷新令牌（可选）",
+          "device_urn": "Browser device URN (optional)"
         }
       }
     },
     "error": {
-      "invalid_auth": "刷新令牌无效。",
+      "invalid_auth": "刷新令牌无效。 Check the whole token and matching Glovo-Device-Urn.",
       "cannot_connect": "无法连接到 Glovo。"
     }
   },

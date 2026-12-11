@@ -3,22 +3,24 @@
     "step": {
       "user": {
         "title": "Glovo",
-        "description": "Plak it ferfarsk-token fan glovoapp.com (localStorage-kaai `glovo_refresh_token`).",
+        "description": "Plak it ferfarsk-token fan glovoapp.com (localStorage-kaai `glovo_refresh_token`). For device-bound sessions, also copy Glovo-Device-Urn from request headers in the same browser session. Keep the whole refresh token, including dh: and the middle part.",
         "data": {
           "refresh_token": "Ferfarsk-token",
+          "device_urn": "Browser device URN (optional)",
           "scan_interval": "Fernijingsynterfal (sekonden)"
         }
       },
       "reauth_confirm": {
         "title": "Glovo opnij autentisearje",
-        "description": "It opsleine token is wegere. Plak in nij ferfarsk-token fan glovoapp.com.",
+        "description": "It opsleine token is wegere. Plak in nij ferfarsk-token fan glovoapp.com. Keep or replace the registered Glovo-Device-Urn from the same browser session.",
         "data": {
-          "refresh_token": "Ferfarsk-token"
+          "refresh_token": "Ferfarsk-token",
+          "device_urn": "Browser device URN (optional)"
         }
       }
     },
     "error": {
-      "invalid_auth": "Ûnjildich ferfarsk-token.",
+      "invalid_auth": "Ûnjildich ferfarsk-token. Check the whole token and matching Glovo-Device-Urn.",
       "cannot_connect": "Kin gjin ferbining meitsje mei Glovo."
     },
     "abort": {
@@ -30,15 +32,16 @@
     "step": {
       "init": {
         "title": "Glovo-opsjes",
-        "description": "Lit it tokenfjild leech om it hjoeddeiske te behâlden.",
+        "description": "Lit it tokenfjild leech om it hjoeddeiske te behâlden. The device URN is prefilled: keep or replace it with Glovo-Device-Urn from the same browser session. Clear it for a legacy session.",
         "data": {
           "scan_interval": "Fernijingsynterfal (sekonden)",
-          "refresh_token": "Nij ferfarsk-token (opsjoneel)"
+          "refresh_token": "Nij ferfarsk-token (opsjoneel)",
+          "device_urn": "Browser device URN (optional)"
         }
       }
     },
     "error": {
-      "invalid_auth": "Ûnjildich ferfarsk-token.",
+      "invalid_auth": "Ûnjildich ferfarsk-token. Check the whole token and matching Glovo-Device-Urn.",
       "cannot_connect": "Kin gjin ferbining meitsje mei Glovo."
     }
   },

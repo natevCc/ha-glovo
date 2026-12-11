@@ -3,22 +3,24 @@
     "step": {
       "user": {
         "title": "Glovo",
-        "description": "Επικολλήστε το token ανανέωσης από το glovoapp.com (κλειδί localStorage `glovo_refresh_token`).",
+        "description": "Επικολλήστε το token ανανέωσης από το glovoapp.com (κλειδί localStorage `glovo_refresh_token`). For device-bound sessions, also copy Glovo-Device-Urn from request headers in the same browser session. Keep the whole refresh token, including dh: and the middle part.",
         "data": {
           "refresh_token": "Token ανανέωσης",
+          "device_urn": "Browser device URN (optional)",
           "scan_interval": "Διάστημα ενημέρωσης (δευτερόλεπτα)"
         }
       },
       "reauth_confirm": {
         "title": "Επαναπιστοποίηση Glovo",
-        "description": "Το αποθηκευμένο token απορρίφθηκε. Επικολλήστε ένα νέο token ανανέωσης από το glovoapp.com.",
+        "description": "Το αποθηκευμένο token απορρίφθηκε. Επικολλήστε ένα νέο token ανανέωσης από το glovoapp.com. Keep or replace the registered Glovo-Device-Urn from the same browser session.",
         "data": {
-          "refresh_token": "Token ανανέωσης"
+          "refresh_token": "Token ανανέωσης",
+          "device_urn": "Browser device URN (optional)"
         }
       }
     },
     "error": {
-      "invalid_auth": "Μη έγκυρο token ανανέωσης.",
+      "invalid_auth": "Μη έγκυρο token ανανέωσης. Check the whole token and matching Glovo-Device-Urn.",
       "cannot_connect": "Αποτυχία σύνδεσης με το Glovo."
     },
     "abort": {
@@ -30,15 +32,16 @@
     "step": {
       "init": {
         "title": "Επιλογές Glovo",
-        "description": "Αφήστε το πεδίο του token κενό για να διατηρήσετε το τρέχον.",
+        "description": "Αφήστε το πεδίο του token κενό για να διατηρήσετε το τρέχον. The device URN is prefilled: keep or replace it with Glovo-Device-Urn from the same browser session. Clear it for a legacy session.",
         "data": {
           "scan_interval": "Διάστημα ενημέρωσης (δευτερόλεπτα)",
-          "refresh_token": "Νέο token ανανέωσης (προαιρετικό)"
+          "refresh_token": "Νέο token ανανέωσης (προαιρετικό)",
+          "device_urn": "Browser device URN (optional)"
         }
       }
     },
     "error": {
-      "invalid_auth": "Μη έγκυρο token ανανέωσης.",
+      "invalid_auth": "Μη έγκυρο token ανανέωσης. Check the whole token and matching Glovo-Device-Urn.",
       "cannot_connect": "Αποτυχία σύνδεσης με το Glovo."
     }
   },

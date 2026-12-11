@@ -81,6 +81,16 @@ class GlovoDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         else:
             token_json = self.config_entry.data[CONF_TOKEN]
             try:
+                # Save a rotated refresh token before a subsequent orders call
+                # can fail. The device context remains in the same JSON state.
+                _, token_json = await self.hass.async_add_executor_job(
+                    glovo.ensure_access_token, token_json
+                )
+                if token_json != self.config_entry.data[CONF_TOKEN]:
+                    self.hass.config_entries.async_update_entry(
+                        self.config_entry,
+                        data={**self.config_entry.data, CONF_TOKEN: token_json},
+                    )
                 summary, new_token = await self.hass.async_add_executor_job(
                     partial(
                         glovo.get_last_active_order_summary,
@@ -94,10 +104,10 @@ class GlovoDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                     raise ConfigEntryAuthFailed(
                         "Glovo token rejected, re-authentication required"
                     ) from err
-                raise UpdateFailed(f"Glovo API error: {err}") from err
-            except RuntimeError as err:
+                raise UpdateFailed(f"Glovo API error: HTTP {err.status}") from None
+            except (RuntimeError, ValueError):
                 # Raised when the refresh token is missing/invalid.
-                raise ConfigEntryAuthFailed(str(err)) from err
+                raise ConfigEntryAuthFailed("Unable to refresh Glovo session") from None
 
             if new_token != token_json:
                 self.hass.config_entries.async_update_entry(

@@ -3,22 +3,24 @@
     "step": {
       "user": {
         "title": "Glovo",
-        "description": "Prilepi žeton za osvežitev z glovoapp.com (ključ localStorage `glovo_refresh_token`).",
+        "description": "Prilepi žeton za osvežitev z glovoapp.com (ključ localStorage `glovo_refresh_token`). For device-bound sessions, also copy Glovo-Device-Urn from request headers in the same browser session. Keep the whole refresh token, including dh: and the middle part.",
         "data": {
           "refresh_token": "Žeton za osvežitev",
+          "device_urn": "Browser device URN (optional)",
           "scan_interval": "Interval posodabljanja (sekunde)"
         }
       },
       "reauth_confirm": {
         "title": "Ponovno overi Glovo",
-        "description": "Shranjeni žeton je bil zavrnjen. Prilepi nov žeton za osvežitev z glovoapp.com.",
+        "description": "Shranjeni žeton je bil zavrnjen. Prilepi nov žeton za osvežitev z glovoapp.com. Keep or replace the registered Glovo-Device-Urn from the same browser session.",
         "data": {
-          "refresh_token": "Žeton za osvežitev"
+          "refresh_token": "Žeton za osvežitev",
+          "device_urn": "Browser device URN (optional)"
         }
       }
     },
     "error": {
-      "invalid_auth": "Neveljaven žeton za osvežitev.",
+      "invalid_auth": "Neveljaven žeton za osvežitev. Check the whole token and matching Glovo-Device-Urn.",
       "cannot_connect": "Povezava z Glovo ni uspela."
     },
     "abort": {
@@ -30,15 +32,16 @@
     "step": {
       "init": {
         "title": "Možnosti Glovo",
-        "description": "Pusti polje žetona prazno, da ohraniš trenutnega.",
+        "description": "Pusti polje žetona prazno, da ohraniš trenutnega. The device URN is prefilled: keep or replace it with Glovo-Device-Urn from the same browser session. Clear it for a legacy session.",
         "data": {
           "scan_interval": "Interval posodabljanja (sekunde)",
-          "refresh_token": "Nov žeton za osvežitev (izbirno)"
+          "refresh_token": "Nov žeton za osvežitev (izbirno)",
+          "device_urn": "Browser device URN (optional)"
         }
       }
     },
     "error": {
-      "invalid_auth": "Neveljaven žeton za osvežitev.",
+      "invalid_auth": "Neveljaven žeton za osvežitev. Check the whole token and matching Glovo-Device-Urn.",
       "cannot_connect": "Povezava z Glovo ni uspela."
     }
   },

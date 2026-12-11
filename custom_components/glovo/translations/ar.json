@@ -3,22 +3,24 @@
     "step": {
       "user": {
         "title": "Glovo",
-        "description": "الصق رمز التحديث من glovoapp.com (مفتاح localStorage ‏`glovo_refresh_token`).",
+        "description": "الصق رمز التحديث من glovoapp.com (مفتاح localStorage ‏`glovo_refresh_token`). For device-bound sessions, also copy Glovo-Device-Urn from request headers in the same browser session. Keep the whole refresh token, including dh: and the middle part.",
         "data": {
           "refresh_token": "رمز التحديث",
+          "device_urn": "Browser device URN (optional)",
           "scan_interval": "فترة التحديث (بالثواني)"
         }
       },
       "reauth_confirm": {
         "title": "إعادة مصادقة Glovo",
-        "description": "تم رفض الرمز المحفوظ. الصق رمز تحديث جديدًا من glovoapp.com.",
+        "description": "تم رفض الرمز المحفوظ. الصق رمز تحديث جديدًا من glovoapp.com. Keep or replace the registered Glovo-Device-Urn from the same browser session.",
         "data": {
-          "refresh_token": "رمز التحديث"
+          "refresh_token": "رمز التحديث",
+          "device_urn": "Browser device URN (optional)"
         }
       }
     },
     "error": {
-      "invalid_auth": "رمز تحديث غير صالح.",
+      "invalid_auth": "رمز تحديث غير صالح. Check the whole token and matching Glovo-Device-Urn.",
       "cannot_connect": "تعذّر الاتصال بـ Glovo."
     },
     "abort": {
@@ -30,15 +32,16 @@
     "step": {
       "init": {
         "title": "خيارات Glovo",
-        "description": "اترك حقل الرمز فارغًا للاحتفاظ بالرمز الحالي.",
+        "description": "اترك حقل الرمز فارغًا للاحتفاظ بالرمز الحالي. The device URN is prefilled: keep or replace it with Glovo-Device-Urn from the same browser session. Clear it for a legacy session.",
         "data": {
           "scan_interval": "فترة التحديث (بالثواني)",
-          "refresh_token": "رمز تحديث جديد (اختياري)"
+          "refresh_token": "رمز تحديث جديد (اختياري)",
+          "device_urn": "Browser device URN (optional)"
         }
       }
     },
     "error": {
-      "invalid_auth": "رمز تحديث غير صالح.",
+      "invalid_auth": "رمز تحديث غير صالح. Check the whole token and matching Glovo-Device-Urn.",
       "cannot_connect": "تعذّر الاتصال بـ Glovo."
     }
   },

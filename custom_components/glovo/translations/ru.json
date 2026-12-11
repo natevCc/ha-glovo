@@ -3,22 +3,24 @@
     "step": {
       "user": {
         "title": "Glovo",
-        "description": "Вставьте refresh-токен с glovoapp.com (ключ `glovo_refresh_token` в localStorage).",
+        "description": "Вставьте refresh-токен с glovoapp.com (ключ `glovo_refresh_token` в localStorage). For device-bound sessions, also copy Glovo-Device-Urn from request headers in the same browser session. Keep the whole refresh token, including dh: and the middle part.",
         "data": {
           "refresh_token": "Refresh-токен",
+          "device_urn": "Browser device URN (optional)",
           "scan_interval": "Интервал обновления (секунды)"
         }
       },
       "reauth_confirm": {
         "title": "Повторная авторизация Glovo",
-        "description": "Сохранённый токен отклонён. Вставьте новый refresh-токен с glovoapp.com.",
+        "description": "Сохранённый токен отклонён. Вставьте новый refresh-токен с glovoapp.com. Keep or replace the registered Glovo-Device-Urn from the same browser session.",
         "data": {
-          "refresh_token": "Refresh-токен"
+          "refresh_token": "Refresh-токен",
+          "device_urn": "Browser device URN (optional)"
         }
       }
     },
     "error": {
-      "invalid_auth": "Неверный refresh-токен.",
+      "invalid_auth": "Неверный refresh-токен. Check the whole token and matching Glovo-Device-Urn.",
       "cannot_connect": "Не удалось подключиться к Glovo."
     },
     "abort": {
@@ -30,15 +32,16 @@
     "step": {
       "init": {
         "title": "Параметры Glovo",
-        "description": "Оставьте поле refresh-токена пустым, чтобы сохранить текущий.",
+        "description": "Оставьте поле refresh-токена пустым, чтобы сохранить текущий. The device URN is prefilled: keep or replace it with Glovo-Device-Urn from the same browser session. Clear it for a legacy session.",
         "data": {
           "scan_interval": "Интервал обновления (секунды)",
-          "refresh_token": "Новый refresh-токен (необязательно)"
+          "refresh_token": "Новый refresh-токен (необязательно)",
+          "device_urn": "Browser device URN (optional)"
         }
       }
     },
     "error": {
-      "invalid_auth": "Неверный refresh-токен.",
+      "invalid_auth": "Неверный refresh-токен. Check the whole token and matching Glovo-Device-Urn.",
       "cannot_connect": "Не удалось подключиться к Glovo."
     }
   },

@@ -10,4 +10,5 @@ venv/
 
 # Local API dumps and the personal refresh/access token used during development.
 # They contain real account data (addresses, order history) and secrets.
-tests/
+tests/private/
+glovo_token.json

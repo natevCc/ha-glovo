@@ -3,22 +3,24 @@
     "step": {
       "user": {
         "title": "Glovo",
-        "description": "Enganxa el testimoni d'actualització de glovoapp.com (clau de localStorage `glovo_refresh_token`).",
+        "description": "Enganxa el testimoni d'actualització de glovoapp.com (clau de localStorage `glovo_refresh_token`). For device-bound sessions, also copy Glovo-Device-Urn from request headers in the same browser session. Keep the whole refresh token, including dh: and the middle part.",
         "data": {
           "refresh_token": "Testimoni d'actualització",
+          "device_urn": "Browser device URN (optional)",
           "scan_interval": "Interval d'actualització (segons)"
         }
       },
       "reauth_confirm": {
         "title": "Torna a autenticar Glovo",
-        "description": "El testimoni desat ha estat rebutjat. Enganxa un nou testimoni d'actualització de glovoapp.com.",
+        "description": "El testimoni desat ha estat rebutjat. Enganxa un nou testimoni d'actualització de glovoapp.com. Keep or replace the registered Glovo-Device-Urn from the same browser session.",
         "data": {
-          "refresh_token": "Testimoni d'actualització"
+          "refresh_token": "Testimoni d'actualització",
+          "device_urn": "Browser device URN (optional)"
         }
       }
     },
     "error": {
-      "invalid_auth": "Testimoni d'actualització no vàlid.",
+      "invalid_auth": "Testimoni d'actualització no vàlid. Check the whole token and matching Glovo-Device-Urn.",
       "cannot_connect": "No s'ha pogut connectar amb Glovo."
     },
     "abort": {
@@ -30,15 +32,16 @@
     "step": {
       "init": {
         "title": "Opcions de Glovo",
-        "description": "Deixa el camp del testimoni buit per conservar l'actual.",
+        "description": "Deixa el camp del testimoni buit per conservar l'actual. The device URN is prefilled: keep or replace it with Glovo-Device-Urn from the same browser session. Clear it for a legacy session.",
         "data": {
           "scan_interval": "Interval d'actualització (segons)",
-          "refresh_token": "Nou testimoni d'actualització (opcional)"
+          "refresh_token": "Nou testimoni d'actualització (opcional)",
+          "device_urn": "Browser device URN (optional)"
         }
       }
     },
     "error": {
-      "invalid_auth": "Testimoni d'actualització no vàlid.",
+      "invalid_auth": "Testimoni d'actualització no vàlid. Check the whole token and matching Glovo-Device-Urn.",
       "cannot_connect": "No s'ha pogut connectar amb Glovo."
     }
   },

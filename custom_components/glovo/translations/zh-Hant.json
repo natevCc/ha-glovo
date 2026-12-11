@@ -3,22 +3,24 @@
     "step": {
       "user": {
         "title": "Glovo",
-        "description": "貼上來自 glovoapp.com 的重新整理權杖（localStorage 鍵 `glovo_refresh_token`）。",
+        "description": "貼上來自 glovoapp.com 的重新整理權杖（localStorage 鍵 `glovo_refresh_token`）。 For device-bound sessions, also copy Glovo-Device-Urn from request headers in the same browser session. Keep the whole refresh token, including dh: and the middle part.",
         "data": {
           "refresh_token": "重新整理權杖",
+          "device_urn": "Browser device URN (optional)",
           "scan_interval": "更新間隔（秒）"
         }
       },
       "reauth_confirm": {
         "title": "重新驗證 Glovo",
-        "description": "已儲存的權杖遭拒。請貼上來自 glovoapp.com 的新重新整理權杖。",
+        "description": "已儲存的權杖遭拒。請貼上來自 glovoapp.com 的新重新整理權杖。 Keep or replace the registered Glovo-Device-Urn from the same browser session.",
         "data": {
-          "refresh_token": "重新整理權杖"
+          "refresh_token": "重新整理權杖",
+          "device_urn": "Browser device URN (optional)"
         }
       }
     },
     "error": {
-      "invalid_auth": "重新整理權杖無效。",
+      "invalid_auth": "重新整理權杖無效。 Check the whole token and matching Glovo-Device-Urn.",
       "cannot_connect": "無法連線至 Glovo。"
     },
     "abort": {
@@ -30,15 +32,16 @@
     "step": {
       "init": {
         "title": "Glovo 選項",
-        "description": "將權杖欄位留空以保留目前的權杖。",
+        "description": "將權杖欄位留空以保留目前的權杖。 The device URN is prefilled: keep or replace it with Glovo-Device-Urn from the same browser session. Clear it for a legacy session.",
         "data": {
           "scan_interval": "更新間隔（秒）",
-          "refresh_token": "新的重新整理權杖（選填）"
+          "refresh_token": "新的重新整理權杖（選填）",
+          "device_urn": "Browser device URN (optional)"
         }
       }
     },
     "error": {
-      "invalid_auth": "重新整理權杖無效。",
+      "invalid_auth": "重新整理權杖無效。 Check the whole token and matching Glovo-Device-Urn.",
       "cannot_connect": "無法連線至 Glovo。"
     }
   },

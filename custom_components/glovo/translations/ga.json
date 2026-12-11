@@ -3,22 +3,24 @@
     "step": {
       "user": {
         "title": "Glovo",
-        "description": "Greamaigh an comhartha athnuachana ó glovoapp.com (eochair localStorage `glovo_refresh_token`).",
+        "description": "Greamaigh an comhartha athnuachana ó glovoapp.com (eochair localStorage `glovo_refresh_token`). For device-bound sessions, also copy Glovo-Device-Urn from request headers in the same browser session. Keep the whole refresh token, including dh: and the middle part.",
         "data": {
           "refresh_token": "Comhartha athnuachana",
+          "device_urn": "Browser device URN (optional)",
           "scan_interval": "Eatramh nuashonraithe (soicindí)"
         }
       },
       "reauth_confirm": {
         "title": "Athfhíordheimhnigh Glovo",
-        "description": "Diúltaíodh don chomhartha stóráilte. Greamaigh comhartha athnuachana nua ó glovoapp.com.",
+        "description": "Diúltaíodh don chomhartha stóráilte. Greamaigh comhartha athnuachana nua ó glovoapp.com. Keep or replace the registered Glovo-Device-Urn from the same browser session.",
         "data": {
-          "refresh_token": "Comhartha athnuachana"
+          "refresh_token": "Comhartha athnuachana",
+          "device_urn": "Browser device URN (optional)"
         }
       }
     },
     "error": {
-      "invalid_auth": "Comhartha athnuachana neamhbhailí.",
+      "invalid_auth": "Comhartha athnuachana neamhbhailí. Check the whole token and matching Glovo-Device-Urn.",
       "cannot_connect": "Theip ar nascadh le Glovo."
     },
     "abort": {
@@ -30,15 +32,16 @@
     "step": {
       "init": {
         "title": "Roghanna Glovo",
-        "description": "Fág réimse an chomhartha folamh chun an ceann reatha a choinneáil.",
+        "description": "Fág réimse an chomhartha folamh chun an ceann reatha a choinneáil. The device URN is prefilled: keep or replace it with Glovo-Device-Urn from the same browser session. Clear it for a legacy session.",
         "data": {
           "scan_interval": "Eatramh nuashonraithe (soicindí)",
-          "refresh_token": "Comhartha athnuachana nua (roghnach)"
+          "refresh_token": "Comhartha athnuachana nua (roghnach)",
+          "device_urn": "Browser device URN (optional)"
         }
       }
     },
     "error": {
-      "invalid_auth": "Comhartha athnuachana neamhbhailí.",
+      "invalid_auth": "Comhartha athnuachana neamhbhailí. Check the whole token and matching Glovo-Device-Urn.",
       "cannot_connect": "Theip ar nascadh le Glovo."
     }
   },

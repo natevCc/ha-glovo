@@ -3,22 +3,24 @@
     "step": {
       "user": {
         "title": "Glovo",
-        "description": "Collez le jeton de rafraîchissement depuis glovoapp.com (clé localStorage `glovo_refresh_token`).",
+        "description": "Collez le jeton de rafraîchissement depuis glovoapp.com (clé localStorage `glovo_refresh_token`). For device-bound sessions, also copy Glovo-Device-Urn from request headers in the same browser session. Keep the whole refresh token, including dh: and the middle part.",
         "data": {
           "refresh_token": "Jeton de rafraîchissement",
+          "device_urn": "Browser device URN (optional)",
           "scan_interval": "Intervalle de mise à jour (secondes)"
         }
       },
       "reauth_confirm": {
         "title": "Ré-authentifier Glovo",
-        "description": "Le jeton enregistré a été rejeté. Collez un nouveau jeton de rafraîchissement depuis glovoapp.com.",
+        "description": "Le jeton enregistré a été rejeté. Collez un nouveau jeton de rafraîchissement depuis glovoapp.com. Keep or replace the registered Glovo-Device-Urn from the same browser session.",
         "data": {
-          "refresh_token": "Jeton de rafraîchissement"
+          "refresh_token": "Jeton de rafraîchissement",
+          "device_urn": "Browser device URN (optional)"
         }
       }
     },
     "error": {
-      "invalid_auth": "Jeton de rafraîchissement invalide.",
+      "invalid_auth": "Jeton de rafraîchissement invalide. Check the whole token and matching Glovo-Device-Urn.",
       "cannot_connect": "Échec de la connexion à Glovo."
     },
     "abort": {
@@ -30,15 +32,16 @@
     "step": {
       "init": {
         "title": "Options Glovo",
-        "description": "Laissez le champ du jeton vide pour conserver le jeton actuel.",
+        "description": "Laissez le champ du jeton vide pour conserver le jeton actuel. The device URN is prefilled: keep or replace it with Glovo-Device-Urn from the same browser session. Clear it for a legacy session.",
         "data": {
           "scan_interval": "Intervalle de mise à jour (secondes)",
-          "refresh_token": "Nouveau jeton de rafraîchissement (facultatif)"
+          "refresh_token": "Nouveau jeton de rafraîchissement (facultatif)",
+          "device_urn": "Browser device URN (optional)"
         }
       }
     },
     "error": {
-      "invalid_auth": "Jeton de rafraîchissement invalide.",
+      "invalid_auth": "Jeton de rafraîchissement invalide. Check the whole token and matching Glovo-Device-Urn.",
       "cannot_connect": "Échec de la connexion à Glovo."
     }
   },

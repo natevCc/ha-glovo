@@ -11,8 +11,9 @@ OVERALL_STATUS_SENSOR_KEY = "overall_status"
 
 # Config entry data keys.
 CONF_REFRESH_TOKEN = "refresh_token"
+CONF_DEVICE_URN = "device_urn"
 # Full token state as a JSON string produced by the glovo library
-# ({"access_token", "refresh_token", "expires_at"}). Persisted in entry.data
+# ({"access_token", "refresh_token", "expires_at", optional "device_urn"}). Persisted in entry.data
 # so a fresh access token survives Home Assistant restarts.
 CONF_TOKEN = "token"
 

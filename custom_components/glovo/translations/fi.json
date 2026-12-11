@@ -3,22 +3,24 @@
     "step": {
       "user": {
         "title": "Glovo",
-        "description": "Liitä päivitystunnus osoitteesta glovoapp.com (localStorage-avain `glovo_refresh_token`).",
+        "description": "Liitä päivitystunnus osoitteesta glovoapp.com (localStorage-avain `glovo_refresh_token`). For device-bound sessions, also copy Glovo-Device-Urn from request headers in the same browser session. Keep the whole refresh token, including dh: and the middle part.",
         "data": {
           "refresh_token": "Päivitystunnus",
+          "device_urn": "Browser device URN (optional)",
           "scan_interval": "Päivitysväli (sekuntia)"
         }
       },
       "reauth_confirm": {
         "title": "Tunnistaudu Glovoon uudelleen",
-        "description": "Tallennettu tunnus hylättiin. Liitä uusi päivitystunnus osoitteesta glovoapp.com.",
+        "description": "Tallennettu tunnus hylättiin. Liitä uusi päivitystunnus osoitteesta glovoapp.com. Keep or replace the registered Glovo-Device-Urn from the same browser session.",
         "data": {
-          "refresh_token": "Päivitystunnus"
+          "refresh_token": "Päivitystunnus",
+          "device_urn": "Browser device URN (optional)"
         }
       }
     },
     "error": {
-      "invalid_auth": "Virheellinen päivitystunnus.",
+      "invalid_auth": "Virheellinen päivitystunnus. Check the whole token and matching Glovo-Device-Urn.",
       "cannot_connect": "Yhteyttä Glovoon ei voitu muodostaa."
     },
     "abort": {
@@ -30,15 +32,16 @@
     "step": {
       "init": {
         "title": "Glovon asetukset",
-        "description": "Jätä tunnuskenttä tyhjäksi säilyttääksesi nykyisen.",
+        "description": "Jätä tunnuskenttä tyhjäksi säilyttääksesi nykyisen. The device URN is prefilled: keep or replace it with Glovo-Device-Urn from the same browser session. Clear it for a legacy session.",
         "data": {
           "scan_interval": "Päivitysväli (sekuntia)",
-          "refresh_token": "Uusi päivitystunnus (valinnainen)"
+          "refresh_token": "Uusi päivitystunnus (valinnainen)",
+          "device_urn": "Browser device URN (optional)"
         }
       }
     },
     "error": {
-      "invalid_auth": "Virheellinen päivitystunnus.",
+      "invalid_auth": "Virheellinen päivitystunnus. Check the whole token and matching Glovo-Device-Urn.",
       "cannot_connect": "Yhteyttä Glovoon ei voitu muodostaa."
     }
   },

@@ -3,22 +3,24 @@
     "step": {
       "user": {
         "title": "Glovo",
-        "description": "Tempel token penyegaran dari glovoapp.com (kunci localStorage `glovo_refresh_token`).",
+        "description": "Tempel token penyegaran dari glovoapp.com (kunci localStorage `glovo_refresh_token`). For device-bound sessions, also copy Glovo-Device-Urn from request headers in the same browser session. Keep the whole refresh token, including dh: and the middle part.",
         "data": {
           "refresh_token": "Token penyegaran",
+          "device_urn": "Browser device URN (optional)",
           "scan_interval": "Interval pembaruan (detik)"
         }
       },
       "reauth_confirm": {
         "title": "Autentikasi ulang Glovo",
-        "description": "Token yang tersimpan ditolak. Tempel token penyegaran baru dari glovoapp.com.",
+        "description": "Token yang tersimpan ditolak. Tempel token penyegaran baru dari glovoapp.com. Keep or replace the registered Glovo-Device-Urn from the same browser session.",
         "data": {
-          "refresh_token": "Token penyegaran"
+          "refresh_token": "Token penyegaran",
+          "device_urn": "Browser device URN (optional)"
         }
       }
     },
     "error": {
-      "invalid_auth": "Token penyegaran tidak valid.",
+      "invalid_auth": "Token penyegaran tidak valid. Check the whole token and matching Glovo-Device-Urn.",
       "cannot_connect": "Gagal terhubung ke Glovo."
     },
     "abort": {
@@ -30,15 +32,16 @@
     "step": {
       "init": {
         "title": "Opsi Glovo",
-        "description": "Biarkan kolom token kosong untuk mempertahankan yang sekarang.",
+        "description": "Biarkan kolom token kosong untuk mempertahankan yang sekarang. The device URN is prefilled: keep or replace it with Glovo-Device-Urn from the same browser session. Clear it for a legacy session.",
         "data": {
           "scan_interval": "Interval pembaruan (detik)",
-          "refresh_token": "Token penyegaran baru (opsional)"
+          "refresh_token": "Token penyegaran baru (opsional)",
+          "device_urn": "Browser device URN (optional)"
         }
       }
     },
     "error": {
-      "invalid_auth": "Token penyegaran tidak valid.",
+      "invalid_auth": "Token penyegaran tidak valid. Check the whole token and matching Glovo-Device-Urn.",
       "cannot_connect": "Gagal terhubung ke Glovo."
     }
   },
